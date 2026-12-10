@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark" data-bg="obsidian" data-clock-style="glass">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TIME PRO — Premium World Clock & Precision Time Suite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- Intro Animation Overlay -->
+    <div id="introOverlay" class="intro-overlay" aria-hidden="true">
+        <div class="intro-box">
+            <div class="intro-ring">
+                <i class="fa-regular fa-clock"></i>
+            </div>
+            <h1 class="intro-brand">TIME <span>PRO</span></h1>
+            <p class="intro-tag">PRECISION CHRONOGRAPHY</p>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <a href="#home" class="brand-logo" data-nav="home">
+                <span class="logo-mark"><i class="fa-regular fa-clock"></i></span>
+                <span class="logo-text">TIME <strong>PRO</strong></span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active" data-section="home">HOME</a>
+                <a href="#world-clock" class="nav-link" data-section="world-clock">WORLD CLOCK</a>
+                <a href="#stopwatch" class="nav-link" data-section="stopwatch">STOPWATCH</a>
+                <a href="#timer" class="nav-link" data-section="timer">TIMER</a>
+                <a href="#alarm" class="nav-link" data-section="alarm">ALARM</a>
+                <a href="#settings" class="nav-link" data-section="settings">SETTINGS</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" id="formatToggleBtn" class="pill-btn" title="12H / 24H Format">
+                    <span id="formatBadge">24H</span>
+                </button>
+                <button type="button" id="themeToggleBtn" class="icon-btn" title="Kunduzgi / Tungi rejim" aria-label="Toggle theme">
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+                <button type="button" id="fullscreenBtn" class="icon-btn" title="To‘liq ekran rejimi" aria-label="Toggle fullscreen">
+                    <i class="fa-solid fa-expand"></i>
+                </button>
+                <button type="button" id="hamburgerBtn" class="hamburger" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HOME: PRIMARY DIGITAL & ANALOG CLOCK -->
+        <section id="home" class="section hero-section">
+            <div class="container">
+                <div class="hero-header">
+                    <div class="live-pill">
+                        <span class="pulse-dot"></span>
+                        <span>ASIA / TASHKENT • PRIMARY TIME</span>
+                    </div>
+                    <div class="hero-quick-controls">
+                        <button type="button" class="chip-btn active" data-format-choice="24">24-Hour</button>
+                        <button type="button" class="chip-btn" data-format-choice="12">12-Hour</button>
+                    </div>
+                </div>
+
+                <div class="main-clock-stage">
+                    <!-- Digital Clock Card -->
+                    <div class="glass-panel digital-clock-card">
+                        <div class="panel-top-row">
+                            <span class="city-badge"><i class="fa-solid fa-location-dot"></i> Toshkent, O‘zbekiston (UTC+5)</span>
+                            <span class="ampm-badge" id="ampmBadge"></span>
+                        </div>
+
+                        <div class="digital-readout" id="digitalReadout" aria-live="polite">
+                            <span class="digit-unit" id="hoursUnit">20</span>
+                            <span class="colon-sep">:</span>
+                            <span class="digit-unit" id="minutesUnit">37</span>
+                            <span class="colon-sep">:</span>
+                            <span class="digit-unit seconds-unit" id="secondsUnit">00</span>
+                        </div>
+
+                        <div class="date-display" id="dateDisplay">Payshanba, 10-dekabr, 2026-yil</div>
+
+                        <div class="digital-footer-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Format</span>
+                                <strong id="currentFormatLabel">24-soatlik</strong>
+                            </div>
+                            <div class="meta-divider"></div>
+                            <div class="meta-item">
+                                <span class="meta-label">Dizayn</span>
+                                <strong id="currentStyleLabel">Glass Luxury</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analog Clock Card (1 - 12 Numerals + 3 Hands) -->
+                    <div class="glass-panel analog-clock-card">
+                        <div class="analog-header">
+                            <span>ANALOG CHRONOGRAPH</span>
+                            <span class="gold-text">1–12</span>
+                        </div>
+
+                        <div class="analog-dial" id="analogDial">
+                            <div class="dial-ring"></div>
+                            <div class="dial-numerals" id="dialNumerals"></div>
+                            <div class="hand hour-hand" id="hourHand"></div>
+                            <div class="hand minute-hand" id="minuteHand"></div>
+                            <div class="hand second-hand" id="secondHand"></div>
+                            <div class="center-cap"></div>
+                        </div>
+
+                        <p class="analog-caption" id="analogDateCaption">Toshkent vaqti bilan sinxronlangan</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORLD CLOCK SECTION (10 CITIES) -->
+        <section id="world-clock" class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">GLOBAL SYNCHRONIZATION</span>
+                    <h2>World Clock</h2>
+                    <p>Dunyo bo‘yicha 10 ta yirik shaharning real vaqtdagi aniq soati va sana farqi.</p>
+                </div>
+
+                <div class="world-grid" id="worldClockGrid"></div>
+            </div>
+        </section>
+
+        <!-- STOPWATCH SECTION -->
+        <section id="stopwatch" class="section alt-tint">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">PRECISION TIMING</span>
+                    <h2>Stopwatch</h2>
+                    <p>Millisoniyali aniq sekundomer, bosqichma-bosqich (Lap) natijalar bilan.</p>
+                </div>
+
+                <div class="glass-panel tool-card">
+                    <div class="stopwatch-display" id="stopwatchDisplay">00:00:00<span class="ms-part">.00</span></div>
+
+                    <div class="tool-controls">
+                        <button type="button" id="swStartPauseBtn" class="btn btn-gold">
+                            <i class="fa-solid fa-play"></i> <span>Boshlash</span>
+                        </button>
+                        <button type="button" id="swLapBtn" class="btn btn-outline" disabled>
+                            <i class="fa-solid fa-flag"></i> <span>Lap</span>
+                        </button>
+                        <button type="button" id="swResetBtn" class="btn btn-ghost">
+                            <i class="fa-solid fa-rotate-left"></i> <span>Reset</span>
+                        </button>
+                    </div>
+
+                    <div class="laps-wrapper" id="lapsWrapper" style="display: none;">
+                        <div class="laps-header">
+                            <span>Aylanish (Lap)</span>
+                            <span>Ortiqcha vaqt</span>
+                            <span>Umumiy vaqt</span>
+                        </div>
+                        <ul class="laps-list" id="lapsList"></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TIMER SECTION -->
+        <section id="timer" class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">COUNTDOWN ENGINE</span>
+                    <h2>Timer</h2>
+                    <p>Soat, minut va sekundni kiriting — vaqt tugaganda ovozli signal yangraydi.</p>
+                </div>
+
+                <div class="glass-panel tool-card">
+                    <div class="timer-inputs" id="timerInputs">
+                        <div class="time-field">
+                            <label for="timerHours">Soat</label>
+                            <input type="number" id="timerHours" min="0" max="99" value="0" />
+                        </div>
+                        <span class="input-colon">:</span>
+                        <div class="time-field">
+                            <label for="timerMinutes">Minut</label>
+                            <input type="number" id="timerMinutes" min="0" max="59" value="5" />
+                        </div>
+                        <span class="input-colon">:</span>
+                        <div class="time-field">
+                            <label for="timerSeconds">Sekund</label>
+                            <input type="number" id="timerSeconds" min="0" max="59" value="0" />
+                        </div>
+                    </div>
+
+                    <div class="timer-display" id="timerDisplay">00:05:00</div>
+
+                    <div class="timer-progress-track">
+                        <div class="timer-progress-bar" id="timerProgressBar"></div>
+                    </div>
+
+                    <div class="tool-controls">
+                        <button type="button" id="timerStartPauseBtn" class="btn btn-gold">
+                            <i class="fa-solid fa-play"></i> <span>Boshlash</span>
+                        </button>
+                        <button type="button" id="timerResetBtn" class="btn btn-ghost">
+                            <i class="fa-solid fa-rotate-left"></i> <span>Qayta boshlash</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ALARM SECTION (MULTIPLE ALARMS) -->
+        <section id="alarm" class="section alt-tint">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">SMART ALERTS</span>
+                    <h2>Alarm</h2>
+                    <p>Bir nechta budilnik qo‘shing, yoqing/o‘chiring va belgilangan vaqtda ovozli signal oling.</p>
+                </div>
+
+                <div class="glass-panel tool-card">
+                    <form id="alarmForm" class="alarm-form">
+                        <div class="alarm-inputs">
+                            <div class="time-field">
+                                <label for="alarmTimeInput">Budilnik vaqti</label>
+                                <input type="time" id="alarmTimeInput" required />
+                            </div>
+                            <div class="time-field label-field">
+                                <label for="alarmLabelInput">Eslatma nomi (ixtiyoriy)</label>
+                                <input type="text" id="alarmLabelInput" placeholder="Masalan: Ertalabki mashg‘ulot" maxlength="40" />
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-gold">
+                            <i class="fa-solid fa-bell"></i> <span>Budilnik qo‘shish</span>
+                        </button>
+                    </form>
+
+                    <div class="alarm-list" id="alarmList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SETTINGS SECTION (PERSISTED IN LOCALSTORAGE) -->
+        <section id="settings" class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">CUSTOMIZATION</span>
+                    <h2>Settings</h2>
+                    <p>Barcha sozlamalar brauzeringizdagi LocalStorage xotirasida avtomatik saqlanadi.</p>
+                </div>
+
+                <div class="settings-grid">
+                    <!-- Time Format -->
+                    <div class="glass-panel setting-card">
+                        <h3><i class="fa-solid fa-clock gold-text"></i> Vaqt formati</h3>
+                        <p>Asosiy va jahon soatlari uchun 12 yoki 24 soatlik ko‘rinishni tanlang.</p>
+                        <div class="option-row">
+                            <button type="button" class="choice-btn" data-setting="timeFormat" data-value="12">12-Hour (AM/PM)</button>
+                            <button type="button" class="choice-btn" data-setting="timeFormat" data-value="24">24-Hour</button>
+                        </div>
+                    </div>
+
+                    <!-- Theme Mode -->
+                    <div class="glass-panel setting-card">
+                        <h3><i class="fa-solid fa-circle-half-stroke gold-text"></i> Kunduzgi / Tungi rejim</h3>
+                        <p>Interfeys yorug‘lik rejimini qorong‘i (Dark) yoki yorug‘ (Light) holatga o‘tkazing.</p>
+                        <div class="option-row">
+                            <button type="button" class="choice-btn" data-setting="theme" data-value="dark"><i class="fa-solid fa-moon"></i> Tungi (Dark)</button>
+                            <button type="button" class="choice-btn" data-setting="theme" data-value="light"><i class="fa-solid fa-sun"></i> Kunduzgi (Light)</button>
+                        </div>
+                    </div>
+
+                    <!-- Background Color -->
+                    <div class="glass-panel setting-card">
+                        <h3><i class="fa-solid fa-palette gold-text"></i> Fon rangi</h3>
+                        <p>Sahifa fonining premium tusini o‘zgartiring.</p>
+                        <div class="option-row wrap-row">
+                            <button type="button" class="choice-btn" data-setting="bgTone" data-value="obsidian">Obsidian Black</button>
+                            <button type="button" class="choice-btn" data-setting="bgTone" data-value="midnight">Midnight Gold</button>
+                            <button type="button" class="choice-btn" data-setting="bgTone" data-value="ivory">Pure Ivory</button>
+                        </div>
+                    </div>
+
+                    <!-- Clock Design Style -->
+                    <div class="glass-panel setting-card">
+                        <h3><i class="fa-solid fa-wand-magic-sparkles gold-text"></i> Soat dizayni</h3>
+                        <p>Markaziy soat kartochkasi uslubini almashtiring.</p>
+                        <div class="option-row wrap-row">
+                            <button type="button" class="choice-btn" data-setting="clockStyle" data-value="glass">Glass Luxury</button>
+                            <button type="button" class="choice-btn" data-setting="clockStyle" data-value="minimal">Minimal Frame</button>
+                            <button type="button" class="choice-btn" data-setting="clockStyle" data-value="neon-gold">Royal Gold Border</button>
+                        </div>
+                    </div>
+
+                    <!-- Volume Control -->
+                    <div class="glass-panel setting-card">
+                        <h3><i class="fa-solid fa-volume-high gold-text"></i> Ovoz balandligi</h3>
+                        <p>Taymer va budilnik signali balandligini sozlang: <strong id="volumeValueLabel" class="gold-text">70%</strong></p>
+                        <div class="volume-control-box">
+                            <input type="range" id="volumeSlider" min="0" max="100" value="70" />
+                            <button type="button" id="testSoundBtn" class="btn btn-outline btn-sm">
+                                <i class="fa-solid fa-play"></i> Ovozni tekshirish
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Fullscreen & Reset -->
+                    <div class="glass-panel setting-card">
+                        <h3><i class="fa-solid fa-maximize gold-text"></i> Ekran va xotira</h3>
+                        <p>To‘liq ekran rejimini yoqing yoki standart sozlamalarga qayting.</p>
+                        <div class="option-row">
+                            <button type="button" id="settingsFullscreenBtn" class="btn btn-gold btn-sm">
+                                <i class="fa-solid fa-expand"></i> Fullscreen
+                            </button>
+                            <button type="button" id="resetSettingsBtn" class="btn btn-ghost btn-sm">
+                                <i class="fa-solid fa-rotate-left"></i> Standartga qaytarish
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Alert Modal when Timer or Alarm Rings -->
+    <div id="alertModal" class="alert-modal" role="dialog" aria-modal="true" aria-labelledby="alertModalTitle">
+        <div class="glass-panel alert-modal-box">
+            <div class="alert-bell-icon"><i class="fa-solid fa-bell"></i></div>
+            <h3 id="alertModalTitle">Signal!</h3>
+            <p id="alertModalMessage">Belgilangan vaqt yakunlandi.</p>
+            <button type="button" id="dismissAlertBtn" class="btn btn-gold">
+                <i class="fa-solid fa-check"></i> Ovozni to‘xtatish
+            </button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span><strong>TIME PRO</strong> • Precision World Clock & Time Suite</span>
+            <span>Toshkent (Asia/Tashkent) • LocalStorage Enabled</span>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
